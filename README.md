@@ -8,6 +8,9 @@ Plataforma web que centraliza informações sobre cursos de graduação, prátic
 - JavaScript (eventos, manipulação do DOM, validação de formulários e persistência de dados)
 - **Web Storage (localStorage e sessionStorage)**: conta, cursos salvos, mensagens de contato e avisos lidos ficam no navegador do usuário; a sessão de login fica no `sessionStorage` (ou no `localStorage`, se marcado "Manter conectado"). Este projeto não utiliza banco de dados, back-end nem API.
 
+## Site publicado
+https://oiacft.github.io/Wi-Fi-da-Fe_Turma-102/ (GitHub Pages, branch `gh-pages`, no mesmo commit da `main`). A versão validada para a apresentação tem a tag `v2.0`.
+
 ## Como executar
 1. Baixe ou clone o repositório.
 2. Abra `index.html` no navegador (ele redireciona para `src/pages/index.html`). Opcionalmente, sirva a pasta com `python -m http.server 5500` e acesse `http://localhost:5500`.
@@ -57,6 +60,7 @@ testes/
 ├── test_datas_exemplo.py       → 6 verificações das datas dos avisos de exemplo (23/11, 30/11 e 21/10/2026)
 ├── test_ajustes_finais.py      → 6 verificações dos ajustes de usabilidade da entrega final
 ├── evidencias_entrega_final.py → Capturas das telas da versão final e comparações antes e depois
+├── verificar_publicacao.py     → Compara os arquivos do site publicado com os do projeto
 ├── analisar_usabilidade.py     → Resultados do teste com estudantes a partir das planilhas
 └── resultados/                 → Resultado de cada rodada (JSON)
 ```
@@ -71,7 +75,10 @@ python testes/test_site.py chromium      # ou firefox, ou webkit
 python testes/test_usabilidade.py chromium
 python testes/test_datas_exemplo.py chromium
 python testes/test_ajustes_finais.py chromium
+python testes/verificar_publicacao.py
 ```
+
+Para rodar os testes no site publicado, defina antes a variável de ambiente `SITE_URL` com o endereço (no PowerShell: `$env:SITE_URL = "https://oiacft.github.io/Wi-Fi-da-Fe_Turma-102/"`).
 
 As 150 verificações, as medições de usabilidade, as 6 verificações das datas de exemplo e as 6 dos ajustes finais passam nos três navegadores. As datas dos avisos de exemplo são calculadas a partir do dia atual (função `dataEmDias`, em `dados.js`), para que a demonstração sempre mostre os status Encerrado, Urgente, Em breve e Em dia; só o aviso do relatório de extensão (27/11/2026) tem data fixa. O WebKit do Playwright usa o motor do Safari, mas não é o Safari de um aparelho real. Para o teste de usabilidade com estudantes, veja `docs/roteiro-teste-usabilidade.md` e rode `python testes/analisar_usabilidade.py` depois de preencher as planilhas.
 
@@ -118,4 +125,4 @@ Protótipo interativo (Figma Make): https://www.figma.com/make/cEJHfMpYyU8SYLpI3
 ## Status do projeto
 **Entrega Final:** front-end concluído, com 10 telas funcionais, navegação completa (com Contato no menu), layout responsivo e interações em JavaScript. Os ajustes de usabilidade apontados no teste com estudantes foram aplicados e todas as verificações passam em Chromium, Firefox e WebKit.
 
-Evoluções futuras: back-end com autenticação e dados compartilhados, dados reais de cursos e prazos, publicação em GitHub Pages e testes em aparelhos reais e com leitor de tela.
+Evoluções futuras: back-end com autenticação e dados compartilhados, dados reais de cursos e prazos e testes em mais aparelhos reais e com leitor de tela.
