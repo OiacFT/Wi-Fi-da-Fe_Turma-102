@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright
 NAVEGADOR = sys.argv[1] if len(sys.argv) > 1 else "chromium"
 RAIZ = Path(__file__).resolve().parents[1]
 PORT = 5596
-BASE = f"http://localhost:{PORT}/src/pages/"
+# Com a variável de ambiente SITE_URL os testes rodam no site publicado (ex.: https://usuario.github.io/projeto/).
+BASE = __import__("os").environ.get("SITE_URL", f"http://localhost:{PORT}/") + "src/pages/"
 resultados = []
 
 

@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parents[1]  # pasta do projeto (onde fica o index.html)
 PORT = 5599
-BASE = f"http://localhost:{PORT}/src/pages/"
+# Com a variável de ambiente SITE_URL os testes rodam no site publicado (ex.: https://usuario.github.io/projeto/).
+BASE = __import__("os").environ.get("SITE_URL", f"http://localhost:{PORT}/") + "src/pages/"
 HOJE = datetime(2026, 10, 21, 10, 0, 0)
 
 resultados = []
