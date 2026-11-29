@@ -47,13 +47,13 @@ Nenhuma tarefa foi marcada como não concluída. P2 levou 180 s na tarefa 3 (1 e
 - P0 (piloto): Contato só no rodapé; filtro Urgente vazio por causa das datas fixas; uma conta por navegador; busca "psicologia" com dois cursos parecidos; áreas de toque pequenas no celular.
 
 ## Achados e o que foi feito
-| Achado | Quem apontou | O que foi feito ou será feito | Situação |
+| Achado | Quem apontou | O que foi feito | Situação |
 | --- | --- | --- | --- |
 | Filtro Urgente vazio na data do teste (datas de exemplo fixas) | P0; P3 precisou de dica na tarefa 2 | Datas de exemplo calculadas a partir do dia atual (SCRUM-58) | Corrigido em 22/11 |
-| Contato só no rodapé, fora do menu principal | P0; possível relação com os 300 s de P2 na tarefa 4 | Colocar Contato no menu principal (SCRUM-59) | Pendente |
-| Cores de fundo com pouca diferença; pedido de mais cor | P2 e P3 | Rever as cores de fundo dentro da identidade visual (SCRUM-59) | Pendente |
-| Áreas de toque pequenas no rodapé e na caixa de seleção, no celular | P0 | Aumentar as áreas de toque (SCRUM-59) | Pendente |
+| Contato só no rodapé, fora do menu principal | P0; possível relação com os 300 s de P2 na tarefa 4 | Contato no menu principal das 10 páginas (SCRUM-59) | Corrigido em 29/11 |
+| Cores de fundo com pouca diferença; pedido de mais cor | P2 e P3 | Fundo com tom índigo, faixa nos títulos e borda nos cartões (SCRUM-59) | Corrigido em 29/11 |
+| Áreas de toque pequenas no rodapé e na caixa de seleção, no celular | P0 | Links do rodapé e caixas de seleção maiores no celular (SCRUM-59) | Corrigido em 29/11 |
 | Uma conta por navegador | P0 | É a regra RN05 (sem servidor); registrada como limitação | Documentado |
 | Busca "psicologia" com 2 cursos parecidos | P0 | Nomes diferentes nos dados de exemplo; sem alteração | Sem ação |
-| Mostrar o próximo prazo com a lista vazia | P0 | Melhoria de baixa prioridade | Registrado |
+| Mostrar o próximo prazo com a lista vazia | P0 | A tela de Avisos mostra o próximo prazo quando não há urgente (SCRUM-59) | Corrigido em 29/11 |
 | Animações entre abas, fundo com degradê ou imagens, mais cursos | P3, P2 e P1 | Fora do escopo do MVP; evolução | Registrado |
