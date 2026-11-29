@@ -2,7 +2,7 @@
  "contraste": [
   {
    "par": "Texto principal sobre fundo",
-   "razao": 13.98,
+   "razao": 12.52,
    "minimo": 4.5,
    "ok": true
   },
@@ -14,7 +14,7 @@
   },
   {
    "par": "Texto secundário sobre cartão",
-   "razao": 4.76,
+   "razao": 6.66,
    "minimo": 4.5,
    "ok": true
   },
@@ -74,7 +74,7 @@
   },
   {
    "par": "Texto secundário sobre fundo",
-   "razao": 4.55,
+   "razao": 5.7,
    "minimo": 4.5,
    "ok": true
   }
@@ -252,23 +252,11 @@
   },
   {
    "pagina": "avisos",
-   "menores_que_36px": [
-    {
-     "t": "ocultar-lidos",
-     "w": 20,
-     "h": 20
-    }
-   ]
+   "menores_que_36px": []
   },
   {
    "pagina": "cadastro",
-   "menores_que_36px": [
-    {
-     "t": "termos",
-     "w": 20,
-     "h": 20
-    }
-   ]
+   "menores_que_36px": []
   },
   {
    "pagina": "contato",

@@ -1,5 +1,6 @@
 """Captura as mesmas telas do site em Chromium, Firefox e WebKit e monta figuras lado a lado.
-Saída: pratica/docs/evidencias-4a-entrega/ (capturas individuais e figuras montadas)."""
+Uso: python testes/evidencias_navegadores.py [pasta dentro de docs]
+Saída padrão: docs/evidencias-4a-entrega/ (capturas individuais e figuras montadas)."""
 import subprocess, sys, time
 from datetime import datetime
 from pathlib import Path
@@ -7,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parents[1]  # pasta do projeto (onde fica o index.html)
-SAIDA = RAIZ / "docs" / "evidencias-4a-entrega"
+SAIDA = RAIZ / "docs" / (sys.argv[1] if len(sys.argv) > 1 else "evidencias-4a-entrega")  # pasta de saída opcional
 SAIDA.mkdir(parents=True, exist_ok=True)
 PORT = 5597
 BASE = f"http://localhost:{PORT}/src/pages/"

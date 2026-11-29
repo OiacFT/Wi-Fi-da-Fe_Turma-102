@@ -76,7 +76,7 @@ try:
             page.goto(BASE + p + ".html"); page.wait_for_timeout(150)
             if p == "index":
                 page.click("#menu-toggle")
-            pequenos = page.evaluate("""() => [...document.querySelectorAll('button, a.btn, input[type=checkbox], select, input:not([type=checkbox]):not([type=hidden]), .navbar__menu a')]
+            pequenos = page.evaluate("""() => [...document.querySelectorAll('button, a.btn, select, input:not([type=checkbox]):not([type=hidden]), .navbar__menu a, .footer a, .rotulo-checkbox')]
                 .filter(e => e.offsetWidth && e.offsetHeight).map(e => ({t: (e.textContent.trim() || e.id || e.name || e.type).slice(0, 30), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height)}))
                 .filter(e => e.h < 36 && !(e.t === 'checkbox'))""")
             saida["alvos_toque"].append({"pagina": p, "menores_que_36px": pequenos})
