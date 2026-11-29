@@ -38,6 +38,18 @@ function criarLinhaAviso(aviso, lido) {
   return linha;
 }
 
+// Quando o filtro Urgente não tem resultado, informa qual é o próximo prazo (respeitando a categoria e os lidos ocultos).
+function mostrarProximoPrazo(mostrar, categoria, ocultos) {
+  const texto = document.getElementById("proximo-prazo");
+  const proximo = obterAvisos()
+    .filter((aviso) => (categoria === "" || aviso.categoria === categoria) && !ocultos.includes(aviso.id) && diasAte(aviso.data) >= 0)
+    .sort((a, b) => a.data.localeCompare(b.data))[0];
+  texto.hidden = !(mostrar && proximo);
+  if (!texto.hidden) {
+    texto.textContent = "Próximo prazo: " + formatarData(proximo.data) + ", " + proximo.titulo + " (" + textoDosDias(diasAte(proximo.data)).toLowerCase() + ").";
+  }
+}
+
 function desenharAvisos() {
   const categoria = formularioAvisos.elements.categoria.value;
   const situacao = formularioAvisos.elements.situacao.value;
@@ -54,6 +66,7 @@ function desenharAvisos() {
 
   corpoAvisos.replaceChildren(...exibidos.map((aviso) => criarLinhaAviso(aviso, lidos.includes(aviso.id))));
   avisosVazio.hidden = exibidos.length > 0;
+  mostrarProximoPrazo(exibidos.length === 0 && situacao === "urgente", categoria, ocultarLidos ? lidos : []);
 
   const ativos = exibidos.filter((aviso) => statusDoAviso(aviso.data).chave !== "encerrado").length;
   document.getElementById("total-ativos").textContent = ativos;

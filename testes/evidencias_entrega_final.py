@@ -66,6 +66,12 @@ def telas(browser, base):
     foto(page, "06_perfil.png")
     page.goto(base + "avisos.html")
     foto(page, "07_avisos.png")
+    page.goto(base + "avisos.html")
+    page.select_option("#categoria", "Graduação")
+    page.select_option("#situacao", "urgente")
+    if page.is_visible("#proximo-prazo"):  # só quando não há aviso urgente nessa categoria no dia da captura
+        page.locator("#avisos-vazio").scroll_into_view_if_needed()
+        foto(page, "15_avisos_sem_urgente_proximo_prazo.png")
     page.goto(base + "sobre.html")
     page.locator(".acordeao__botao").first.click()
     page.locator(".acordeao__botao").first.scroll_into_view_if_needed()
