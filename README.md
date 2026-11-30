@@ -9,7 +9,7 @@ Plataforma web que centraliza informações sobre cursos de graduação, prátic
 - **Web Storage (localStorage e sessionStorage)**: conta, cursos salvos, mensagens de contato e avisos lidos ficam no navegador do usuário; a sessão de login fica no `sessionStorage` (ou no `localStorage`, se marcado "Manter conectado"). Este projeto não utiliza banco de dados, back-end nem API.
 
 ## Site publicado
-https://oiacft.github.io/Wi-Fi-da-Fe_Turma-102/ (GitHub Pages, branch `gh-pages`, no mesmo commit da `main`). A versão validada para a apresentação tem a tag `v2.0`.
+https://oiacft.github.io/Wi-Fi-da-Fe_Turma-102/ (GitHub Pages, branch `gh-pages`, no mesmo commit da `main`). A versão validada para a apresentação tem a tag `v2.0.1`.
 
 ## Como executar
 1. Baixe ou clone o repositório.
@@ -58,7 +58,7 @@ testes/
 ├── test_usabilidade.py         → Contraste, estrutura, alvos de toque e passos por tarefa
 ├── evidencias_navegadores.py   → Capturas lado a lado nos três navegadores
 ├── test_datas_exemplo.py       → 6 verificações das datas dos avisos de exemplo (23/11, 30/11 e 21/10/2026)
-├── test_ajustes_finais.py      → 6 verificações dos ajustes de usabilidade da entrega final
+├── test_ajustes_finais.py      → 12 verificações dos ajustes finais (usabilidade e opção de cadastro para quem está conectado)
 ├── evidencias_entrega_final.py → Capturas das telas da versão final e comparações antes e depois
 ├── verificar_publicacao.py     → Compara os arquivos do site publicado com os do projeto
 ├── analisar_usabilidade.py     → Resultados do teste com estudantes a partir das planilhas
@@ -80,7 +80,7 @@ python testes/verificar_publicacao.py
 
 Para rodar os testes no site publicado, defina antes a variável de ambiente `SITE_URL` com o endereço (no PowerShell: `$env:SITE_URL = "https://oiacft.github.io/Wi-Fi-da-Fe_Turma-102/"`).
 
-As 150 verificações, as medições de usabilidade, as 6 verificações das datas de exemplo e as 6 dos ajustes finais passam nos três navegadores. As datas dos avisos de exemplo são calculadas a partir do dia atual (função `dataEmDias`, em `dados.js`), para que a demonstração sempre mostre os status Encerrado, Urgente, Em breve e Em dia; só o aviso do relatório de extensão (27/11/2026) tem data fixa. O WebKit do Playwright usa o motor do Safari, mas não é o Safari de um aparelho real. Para o teste de usabilidade com estudantes, veja `docs/roteiro-teste-usabilidade.md` e rode `python testes/analisar_usabilidade.py` depois de preencher as planilhas.
+As 150 verificações, as medições de usabilidade, as 6 verificações das datas de exemplo e as 12 dos ajustes finais passam nos três navegadores. As datas dos avisos de exemplo são calculadas a partir do dia atual (função `dataEmDias`, em `dados.js`), para que a demonstração sempre mostre os status Encerrado, Urgente, Em breve e Em dia; só o aviso do relatório de extensão (27/11/2026) tem data fixa. O WebKit do Playwright usa o motor do Safari, mas não é o Safari de um aparelho real. Para o teste de usabilidade com estudantes, veja `docs/roteiro-teste-usabilidade.md` e rode `python testes/analisar_usabilidade.py` depois de preencher as planilhas.
 
 ## Interações em JavaScript
 - **Cursos**: busca por nome (sem diferenciar acentos) e filtros por área, modalidade e período em tempo real, com contador de resultados e filtros lembrados no `sessionStorage`.
@@ -88,6 +88,7 @@ As 150 verificações, as medições de usabilidade, as 6 verificações das dat
 - **Avisos**: status calculado pela data (Encerrado, Urgente, Em breve, Em dia), filtros por categoria e status, *Marcar como lido* e indicação do próximo prazo quando o filtro Urgente não tem resultado.
 - **Cadastro, login, contato e edição de perfil**: mensagens de erro por campo (`aria-invalid`), correção em tempo real, mostrar/ocultar senha e indicador de força da senha.
 - **Perfil**: acesso restrito sem sessão, edição dos dados, status de cada curso salvo, sair e excluir dados locais.
+- **Conta conectada**: o botão do Início passa a abrir o perfil, o cadastro mostra um aviso no lugar do formulário, o login não convida a se cadastrar e a página reexibida pelo Voltar é atualizada.
 - **Sobre**: perguntas frequentes em acordeão.
 - **Painel de responsáveis**: contas do tipo "Responsável por cursos e prazos" (escolhido no cadastro) adicionam, editam e excluem cursos e avisos, com validação. As alterações aparecem em Início, Cursos, Detalhes e Avisos e podem ser desfeitas com "Restaurar dados de exemplo".
 
