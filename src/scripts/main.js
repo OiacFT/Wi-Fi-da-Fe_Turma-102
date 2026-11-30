@@ -123,5 +123,12 @@ function ativarAcordeao() {
   });
 }
 
+// Ao usar Voltar, o navegador pode mostrar a página guardada na memória, desenhada antes de entrar ou sair da conta.
+// Se a sessão mudou desde então, a página é recarregada para a barra e o conteúdo mostrarem a situação atual.
+const sessaoAoAbrir = JSON.stringify(obterUsuarioLogado());
+window.addEventListener("pageshow", (evento) => {
+  if (evento.persisted && JSON.stringify(obterUsuarioLogado()) !== sessaoAoAbrir) window.location.reload();
+});
+
 atualizarNavbarUsuario();
 ativarAcordeao();

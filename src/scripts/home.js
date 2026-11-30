@@ -2,6 +2,13 @@
 const destaques = document.getElementById("destaques");
 const proximosPrazos = document.getElementById("proximos-prazos");
 
+// Quem já está conectado não vê a opção de criar conta: o botão leva ao perfil.
+const botaoConta = document.getElementById("hero-conta");
+if (botaoConta && obterUsuarioLogado()) {
+  botaoConta.textContent = "Ver meu perfil";
+  botaoConta.href = "perfil.html";
+}
+
 if (destaques) {
   obterCursos().filter((curso) => curso.destaque).slice(0, 3).forEach((curso) => destaques.append(criarCartaoCurso(curso)));
 }

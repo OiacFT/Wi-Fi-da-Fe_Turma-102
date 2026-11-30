@@ -1,4 +1,4 @@
-"""Verifica os quatro ajustes de usabilidade do SCRUM-59 (Entrega Final).
+"""Verifica os quatro ajustes de usabilidade do SCRUM-59 e a correção da opção de cadastro para quem está conectado.
 Uso: python testes/test_ajustes_finais.py [chromium|firefox|webkit]"""
 import subprocess, sys, time
 from datetime import datetime
@@ -55,6 +55,43 @@ try:
         caixa = page.evaluate("Math.round(document.querySelector('.rotulo-checkbox input').getBoundingClientRect().height)")
         check("Celular: rótulo da caixa de seleção com 44 px e caixa com 24 px", rotulo >= 44 and caixa >= 24, f"{rotulo} / {caixa}")
         check("Sem erros de JavaScript", not erros, str(erros))
+        ctx.close()
+        # ---------- com a conta conectada, nenhuma opção de cadastro aparece ----------
+        visiveis = """() => [...document.querySelectorAll('a[href*="cadastro.html"]')]
+            .filter(a => a.offsetWidth && a.offsetHeight).map(a => a.textContent.trim())"""
+        sobras = []
+        for largura in (1280, 375):
+            ctx = b.new_context(viewport={"width": largura, "height": 800})
+            page = ctx.new_page()
+            page.on("pageerror", lambda e: erros.append(str(e)))
+            page.goto(BASE + "cadastro.html")
+            page.fill("#nome", "Maria da Silva"); page.fill("#email", "maria@puccampinas.edu.br")
+            page.fill("#senha", "abc123"); page.fill("#confirmar-senha", "abc123"); page.check("#termos")
+            page.click("button[type=submit]"); page.wait_for_url("**/perfil.html")
+            for p in PAGINAS:
+                page.goto(BASE + p + ".html")
+                if largura < 720:
+                    page.click("#menu-toggle")
+                achados = page.evaluate(visiveis)
+                if achados:
+                    sobras.append((largura, p, achados))
+        check("Conectado: nenhuma das 10 páginas oferece cadastro (computador e celular com o menu aberto)", not sobras, str(sobras))
+        page.goto(BASE + "index.html")
+        check("Conectado: o botão do destaque no Início leva ao perfil", page.inner_text("#hero-conta") == "Ver meu perfil" and page.get_attribute("#hero-conta", "href") == "perfil.html")
+        page.goto(BASE + "cadastro.html")
+        check("Conectado: o cadastro mostra o aviso no lugar do formulário", page.is_visible("#ja-conectado") and page.is_hidden("#form-cadastro") and "maria@puccampinas.edu.br" in page.inner_text("#ja-conectado-texto"))
+        page.click("#btn-sair-cadastro"); page.wait_for_selector("#form-cadastro", state="visible")
+        barra = page.inner_text(".navbar__actions")
+        page.goto(BASE + "index.html")
+        check("Depois de sair: formulário e opções de cadastro voltam a aparecer", "Criar conta" in barra and page.inner_text("#hero-conta") == "Criar minha conta")
+        # página desenhada antes do login e reexibida pelo Voltar (evento pageshow com persisted)
+        page.goto(BASE + "cursos.html")
+        page.evaluate("iniciarSessao('maria@puccampinas.edu.br', false)")
+        with page.expect_navigation():
+            page.evaluate("() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })) }")
+        page.wait_for_load_state("load")
+        check("Voltar: página reexibida da memória é atualizada quando a sessão mudou", "Olá, Maria" in page.inner_text(".navbar__actions"))
+        check("Sem erros de JavaScript com a conta conectada", not erros, str(erros))
         ctx.close()
         b.close()
 finally:

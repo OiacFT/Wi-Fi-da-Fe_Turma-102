@@ -6,6 +6,7 @@ const mensagemLogin = document.getElementById("mensagem-login");
 
 ativarValidacaoEmTempoReal(formularioLogin);
 ativarMostrarSenha(formularioLogin);
+document.getElementById("convite-cadastro").hidden = Boolean(obterUsuarioLogado());
 
 const parametrosLogin = new URLSearchParams(window.location.search);
 if (parametrosLogin.get("saiu") === "1") {

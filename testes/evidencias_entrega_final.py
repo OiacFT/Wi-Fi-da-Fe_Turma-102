@@ -20,6 +20,9 @@ def servidor(pasta, porta):
 
 def cadastrar(page, base, nome, email, tipo):
     page.goto(base + "cadastro.html")
+    if page.is_visible("#ja-conectado"):  # só há formulário para quem não está conectado
+        page.click("#btn-sair-cadastro")
+        page.wait_for_selector("#form-cadastro", state="visible")
     page.fill("#nome", nome)
     page.fill("#email", email)
     page.fill("#senha", "abc123")

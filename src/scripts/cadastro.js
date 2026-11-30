@@ -3,6 +3,19 @@ const formularioCadastro = document.getElementById("form-cadastro");
 const mensagemCadastro = document.getElementById("mensagem-cadastro");
 const indicadorSenha = document.getElementById("forca-senha");
 
+// Quem já está conectado não vê o formulário. Para criar outra conta, precisa sair antes.
+const contaConectada = obterUsuarioLogado();
+if (contaConectada) {
+  document.getElementById("cartao-cadastro").hidden = true;
+  document.getElementById("ja-conectado").hidden = false;
+  document.getElementById("ja-conectado-texto").textContent =
+    "Você entrou como " + contaConectada.nome + " (" + contaConectada.email + "). Para criar outra conta neste navegador, saia primeiro.";
+}
+document.getElementById("btn-sair-cadastro").addEventListener("click", () => {
+  encerrarSessao();
+  window.location.reload();
+});
+
 ativarValidacaoEmTempoReal(formularioCadastro);
 ativarMostrarSenha(formularioCadastro);
 

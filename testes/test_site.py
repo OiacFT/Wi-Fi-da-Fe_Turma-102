@@ -32,6 +32,9 @@ def novo_contexto(browser, largura=1280, altura=900):
 
 def cadastrar(page, nome="Maria da Silva", email="maria@puccampinas.edu.br", senha="abc123", curso="Psicologia", tipo="estudante"):
     page.goto(BASE + "cadastro.html")
+    if page.is_visible("#ja-conectado"):  # só há formulário para quem não está conectado
+        page.click("#btn-sair-cadastro")
+        page.wait_for_selector("#form-cadastro", state="visible")
     page.fill("#nome", nome); page.fill("#email", email)
     page.fill("#senha", senha); page.fill("#confirmar-senha", senha)
     page.select_option("#curso-interesse", curso)
